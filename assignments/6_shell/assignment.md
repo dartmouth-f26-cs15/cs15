@@ -19,7 +19,7 @@ Your shell should do the following:
 9.  Otherwise, make a new process, try to walk the `PATH` if necessary, and try to `execve`.
 10. Wait for the child process to terminate, then go back to step 1.
 
-You are permitted to use any and all functions from libc, except the ones that walk the `PATH` for you (e.g., `system`, `popen`, `execvp`, `execvpe`).
+You are permitted to use any and all functions from libc, except the ones that walk the `PATH` for you (e.g., `system`, `popen`, `execvp`, `execvpe`), or access environment variables for you (e.g., `getenv`).
 We recommend against using the `strtok` and `strtok_r` functions; they're more trouble than they're worth.
 No other external library code is allowed.
 
@@ -29,11 +29,11 @@ No other external library code is allowed.
 
 Recall that the first argument to `execve` is the path to the program we want to execute.
 Unfortunately, users don't always give us the path to each program they want to execute; they just give us the program's name.
-You will find the path to the user's requested program using the `PATH` environment variable, which you can access with a call to `getenv(3)`.
+You will find the path to the user's requested program using the `PATH` environment variable, which you can find in `envp`.
 The content of `PATH` is a colon-delimited sequence of filesystem paths.
 You'll try to `execve` the user's requested program from each one, until one of the `execve`s succeeds, or you reach the end of the list.
 
-For example, suppose that the user types `ls` into your shell, and the `getenv("PATH")` returns `"/abc:/whatever:/bin"`.
+For example, suppose that the user types `ls` into your shell, and `PATH=/abc:/whatever:/bin` appears in `envp`.
 Then, your shell's child process will try to issue an `execve` with first argument `"/abc/ls"`.
 If that fails, then it will issue an `execve` with first argument `"/whatever/ls"`.
 If that fails, then it will issue an `execve` with first argument `"/bin/ls"`.
