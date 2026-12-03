@@ -42,7 +42,10 @@ A structure containing the following:
 
 When the user makes an allocation, the allocator will return a pointer to the beginning of the `data` field of a chunk with the appropriate size.
 
-Hint: you should create a `struct chunk_header` that holds the first three fields of the chunk. (The `data` field is variably-sized and therefore cannot be stored in a struct.)
+Note that a chunk's `size` may be zero!
+There is nothing wrong with `malloc`ing zero bytes; it should return a pointer into a chunk with zero bytes of data.
+
+Hint: you should create a `struct chunk_header` that holds the first three fields of the chunk. (The `data` field is variably-sized and therefore should not be stored in a struct.)
 
 ### Coalescing
 
