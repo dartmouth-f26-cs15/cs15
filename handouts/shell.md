@@ -46,7 +46,7 @@ geometry: margin=1in
 ### `mv`
 - Purpose: Moves and/or renames files.
 - Example: `mv some_file.txt ../`
-    - Moves a `some_file.txt` into the parent directory
+    - Moves `some_file.txt` into the parent directory
 - Example: `mv some_file.txt some_file_with_a_new_name.txt`
     - Renames `some_file.txt` to `some_file_with_a_new_name.txt`
 
